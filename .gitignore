@@ -1,0 +1,23 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# private & user-uploaded files (never commit paid PDFs)
+uploads/*
+!uploads/.gitkeep
+
+# databases
+database/*.db
+database/*.sqlite3
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# node
+node_modules/
+frontend/dist/
+.DS_Store

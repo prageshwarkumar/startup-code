@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+    background-image:
+      radial-gradient(60rem 40rem at 90% -10%, rgba(232, 222, 255, 0.55), transparent 60%),
+      radial-gradient(50rem 36rem at -10% 20%, rgba(255, 220, 203, 0.45), transparent 60%);
+    background-attachment: fixed;
+  }
+  h1, h2, h3 { @apply font-extrabold tracking-tight; }
+  :focus-visible { outline: 3px solid #333333; outline-offset: 2px; border-radius: 10px; }
+  ::selection { background: #E8DEFF; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold
+           transition duration-200 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary { @apply bg-lavender-deep text-ink shadow-soft hover:-translate-y-0.5 hover:bg-[#BFA5FF] hover:shadow-lift active:translate-y-0; }
+  .btn-secondary { @apply border border-ink/15 bg-white text-ink hover:-translate-y-0.5 hover:border-ink/40 hover:shadow-soft; }
+  .btn-soft { @apply bg-mint text-ink hover:bg-mint-deep; }
+  .btn-danger { @apply border border-red-300 bg-white text-red-700 hover:bg-red-50; }
+  .btn-sm { @apply px-4 py-2 text-xs; }
+  .card { @apply rounded-3xl border border-ink/10 bg-white shadow-soft; }
+  .input {
+    @apply w-full rounded-2xl border border-ink/15 bg-white px-4 py-3 text-sm text-ink placeholder:text-muted/70
+           transition focus:border-ink/60 focus:outline-none focus:ring-4 focus:ring-lavender;
+  }
+  .label { @apply mb-1.5 block text-sm font-semibold; }
+  .chip { @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold; }
+  .container-x { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .table-wrap { @apply overflow-x-auto rounded-3xl border border-ink/10 bg-white shadow-soft; }
+  .table-wrap table { @apply w-full min-w-[640px] text-left text-sm; }
+  .table-wrap th { @apply whitespace-nowrap bg-cream px-4 py-3 font-bold; }
+  .table-wrap td { @apply border-t border-ink/10 px-4 py-3 align-middle; }
+}
